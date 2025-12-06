@@ -1,0 +1,137 @@
+{% extends 'quiz/base.html' %}
+
+{% block content %}
+<div class="signup-container">
+
+  <div class="signup-box">
+    <h2>Kayıt Ol</h2>
+    <p>
+      Hesabın var mı? <a href="{% url 'login' %}">Giriş Yap</a>
+    </p>
+    
+    <form method="post">
+      {% csrf_token %}
+    
+      <p>
+        {{ form.username.label_tag }}
+        {{ form.username }}
+      </p>
+    
+      <p style="position: relative;">
+        {{ form.password1.label_tag }}
+        {{ form.password1 }}
+        <span onclick="togglePassword('id_password1')" style="position: absolute; top: 38px; right: 10px; cursor: pointer;">
+          <i class="fas fa-eye" id="togglePasswordIcon_id_password1"></i>
+        </span>
+      </p>
+    
+      <p style="position: relative;">
+        {{ form.password2.label_tag }}
+        {{ form.password2 }}
+        <span onclick="togglePassword('id_password2')" style="position: absolute; top: 38px; right: 10px; cursor: pointer;">
+          <i class="fas fa-eye" id="togglePasswordIcon_id_password2"></i>
+        </span>
+      </p>
+    
+      <button type="submit" class="btn">Kayıt Ol</button>
+    </form>
+    
+  </div>
+  <script>
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById('togglePasswordIcon_' + inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+  </script>
+  
+  <style>
+    .signup-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 90vh;
+      background-color: #f0f2f5;
+    }
+
+    .signup-box {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .signup-box h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .signup-box p {
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .signup-box a {
+      color: #388e3c;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .signup-box a:hover {
+      text-decoration: underline;
+    }
+
+    form p {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .btn {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+</div>
+{% endblock %}

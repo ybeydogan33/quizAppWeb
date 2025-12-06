@@ -1,0 +1,54 @@
+{% extends 'quiz/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow-lg p-4 rounded-4">
+    <h2 class="text-center text-primary mb-3">📊 Sonuçlar</h2>
+    <p class="text-center fs-4 text-success fw-bold">✅ Doğru Sayısı: {{ score }} / {{ total }}</p>
+
+    <hr class="my-4">
+
+    <h4 class="text-dark mb-4">📌 Cevaplar</h4>
+
+    <div class="row g-4">
+      {% for answer in user_answers %}
+        <div class="col-12">
+          <div class="card {% if answer.is_correct %}border-success bg-light{% else %}border-danger bg-light{% endif %} shadow-sm rounded-4">
+            <div class="card-body">
+              <h5 class="card-title">
+                <strong>Soru:</strong> {{ answer.question.text }}
+              </h5>
+
+              <p class="mb-1">
+                <strong>Senin Cevabın:</strong>
+                {% if answer.selected_option %}
+                  {{ answer.selected_option }}
+                {% else %}
+                  <em class="text-muted">Cevaplanmadı</em>
+                {% endif %}
+              </p>
+
+              <p class="mb-2"><strong>Doğru Cevap:</strong> {{ answer.question.correct_option }}</p>
+
+              {% if answer.is_correct %}
+                <span class="badge bg-success px-3 py-2 rounded-pill">✔ Doğru</span>
+              {% else %}
+                <span class="badge bg-danger px-3 py-2 rounded-pill">✘ Yanlış</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<div class="text-center mt-4">
+  <a href="{% url 'home' %}" class="btn btn-success px-4 py-2 rounded-pill">Ana Sayfa</a>
+</div>
+<script>
+  window.history.pushState(null, null, window.location.href);
+  window.onpopstate = function () {
+    window.location.href = "/";
+  };
+</script>
+{% endblock %}
